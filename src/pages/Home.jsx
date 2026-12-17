@@ -7,17 +7,21 @@ import Skills from "../components/Skills"
 import Projects from "../components/Projects"
 import Contact from "../components/Contact"
 import Footer from "../components/Footer"
+import RobotAssistant from "../components/RobotAssistant"
 
 function Home() {
     return (
-        <div className=" bg-white dark:bg-[#2f2f30] flex flex-col">
+        <div className="bg-white dark:bg-[#2f2f30] flex flex-col">
             <Header />
-            <Hero/>
-            <About/>
-            <Skills/>
-            <Projects/>
-            <Contact/>
-            <Footer/>
+            <Hero />
+            <About />
+            <Skills />
+            <Projects />
+            <Contact />
+            <Footer />
+
+            {/* Floating Robot Assistant */}
+            <RobotAssistant />
         </div>
     )
 }
