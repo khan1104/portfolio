@@ -16,7 +16,7 @@ import {
 const API_URL = "https://personal-assistnat.onrender.com";
 
 const INITIAL_MESSAGE = {
-  id: 1,
+  id: crypto.randomUUID(),
   text: "Hey there! 👋 I'm Khan's AI Companion. I can help you explore my background, projects, technical skills, education, and professional experience. What would you like to know?",
   sender: "bot",
 };
@@ -95,11 +95,22 @@ function RobotAssistant() {
     const question = (customQuestion ?? input).trim();
     if (!question || loading) return;
 
-    const botMessageId = Date.now() + 1;
+    const userMessageId = crypto.randomUUID();
+    const botMessageId = crypto.randomUUID();
+
     setMessages((prev) => [
       ...prev,
-      { id: Date.now(), text: question, sender: "user" },
-      { id: botMessageId, text: "", sender: "bot", streaming: true },
+      {
+        id: userMessageId,
+        text: question,
+        sender: "user",
+      },
+      {
+        id: botMessageId,
+        text: "",
+        sender: "bot",
+        streaming: true,
+      },
     ]);
     setInput("");
     setLoading(true);
