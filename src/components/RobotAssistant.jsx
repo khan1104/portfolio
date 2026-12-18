@@ -13,7 +13,7 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 
-const API_URL = "http://localhost:8000";
+const API_URL = "https://personal-assistnat.onrender.com";
 
 const INITIAL_MESSAGE = {
   id: 1,
