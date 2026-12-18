@@ -58,10 +58,16 @@ function RobotAssistant() {
   const sessionId = useRef(crypto.randomUUID());
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
-  
-const [showTooltip, setShowTooltip] = useState(true);
+
+  const [showTooltip, setShowTooltip] = useState(true);
 
   const isNewChat = messages.length === 1;
+  const lastMessage = messages[messages.length - 1];
+  const isWaitingForFirstToken =
+    loading &&
+    lastMessage?.sender === "bot" &&
+    lastMessage?.streaming &&
+    !lastMessage?.text;
 
   useEffect(() => {
     if (isOpen) {
@@ -291,6 +297,11 @@ const [showTooltip, setShowTooltip] = useState(true);
               <div className="mx-auto flex w-full max-w-[680px] flex-col gap-5">
                 {messages.map((message) => {
                   const isBot = message.sender === "bot";
+
+                  if (isBot && message.streaming && !message.text) {
+                    return null;
+                  }
+
                   return (
                     <div
                       key={message.id}
@@ -339,25 +350,23 @@ const [showTooltip, setShowTooltip] = useState(true);
                   );
                 })}
 
-                {loading &&
-                  messages[messages.length - 1]?.streaming &&
-                  !messages[messages.length - 1]?.text && (
-                    <div className="flex items-end gap-2.5 sm:gap-3">
-                      <div className="mb-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-600 text-white">
-                        <Bot size={17} />
-                      </div>
-                      <div>
-                        <span className="mb-1 block px-1 text-[11px] font-semibold text-neutral-600 dark:text-neutral-400">
-                          AI Companion
-                        </span>
-                        <div className="flex items-center gap-1.5 rounded-2xl rounded-bl-md border border-neutral-300/80 bg-white px-5 py-4 shadow-sm dark:border-neutral-700/70 dark:bg-[#1e1e1e]">
-                          <span className="h-2 w-2 animate-bounce rounded-full bg-blue-600 [animation-delay:-0.3s]" />
-                          <span className="h-2 w-2 animate-bounce rounded-full bg-blue-600 [animation-delay:-0.15s]" />
-                          <span className="h-2 w-2 animate-bounce rounded-full bg-blue-600" />
-                        </div>
+                {isWaitingForFirstToken && (
+                  <div className="flex items-end gap-2.5 sm:gap-3">
+                    <div className="mb-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-600 text-white">
+                      <Bot size={17} />
+                    </div>
+                    <div>
+                      <span className="mb-1 block px-1 text-[11px] font-semibold text-neutral-600 dark:text-neutral-400">
+                        AI Companion
+                      </span>
+                      <div className="flex items-center gap-1.5 rounded-2xl rounded-bl-md border border-neutral-300/80 bg-white px-5 py-4 shadow-sm dark:border-neutral-700/70 dark:bg-[#1e1e1e]">
+                        <span className="h-2 w-2 animate-bounce rounded-full bg-blue-600 [animation-delay:-0.3s]" />
+                        <span className="h-2 w-2 animate-bounce rounded-full bg-blue-600 [animation-delay:-0.15s]" />
+                        <span className="h-2 w-2 animate-bounce rounded-full bg-blue-600" />
                       </div>
                     </div>
-                  )}
+                  </div>
+                )}
                 <div ref={messagesEndRef} />
               </div>
             </main>
@@ -369,7 +378,10 @@ const [showTooltip, setShowTooltip] = useState(true);
                   <div className="mb-3">
                     <div className="mb-2 flex items-center justify-between gap-3 px-0.5">
                       <p className="flex items-center gap-1.5 text-xs font-bold text-neutral-800 dark:text-neutral-200">
-                        <Sparkles size={14} className="text-blue-600 dark:text-blue-400" />
+                        <Sparkles
+                          size={14}
+                          className="text-blue-600 dark:text-blue-400"
+                        />
                         Try asking
                       </p>
                       <span className="text-[11px] font-medium text-neutral-500 dark:text-neutral-400">
@@ -443,7 +455,6 @@ const [showTooltip, setShowTooltip] = useState(true);
       )}
 
       {/* Floating launcher */}
-      {/* Floating launcher */}
       {!isOpen && (
         <div className="fixed bottom-5 right-5 z-[9998] flex flex-col items-end gap-3 sm:bottom-7 sm:right-7">
           {/* Eye-catching speech bubble */}
@@ -515,9 +526,7 @@ const [showTooltip, setShowTooltip] = useState(true);
           .suggestion-scroll, .chat-scrollbar,
           .suggestion-scroll *, .chat-scrollbar * { scroll-behavior: auto !important; }
         }
-      `}
-      
-      </style>
+      `}</style>
     </>
   );
 }
