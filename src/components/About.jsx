@@ -39,7 +39,7 @@ function About() {
             </a>
 
             <a
-              href="https://drive.google.com/file/d/1NT8q34z1FzjesJklnrf57X2YY49BNaWW/view?usp=drive_link"
+              href="https://drive.google.com/file/d/1fOp4wgWAH_gDPduoV73kXA6cgIcWDsfC/view?usp=drive_link"
               target="_blank"
               rel="noopener noreferrer"
               className="button button-outline"
