@@ -17,7 +17,7 @@ const API_URL = "https://personal-assistnat.onrender.com";
 
 const INITIAL_MESSAGE = {
   id: crypto.randomUUID(),
-  text: "Hey there! 👋 I'm Khan's AI Companion. I can help you explore my background, projects, technical skills, education, and professional experience. What would you like to know?",
+  text: "Hi! I'm Khan's AI Companion. Feel free to ask me anything!",
   sender: "bot",
 };
 
